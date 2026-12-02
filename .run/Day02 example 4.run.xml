@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Day02 example 4" type="DotNetProject" factoryName=".NET Project">
+  <configuration default="false" name="Day02 example 4" type="DotNetProject" factoryName=".NET Project" folderName="Day02">
     <option name="EXE_PATH" value="$PROJECT_DIR$/Day02 - Fulminating Farmland/bin/Debug/net11.0/Day02.exe" />
     <option name="PROGRAM_PARAMETERS" value="example4.txt" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Day02 - Fulminating Farmland/bin/Debug/net11.0" />

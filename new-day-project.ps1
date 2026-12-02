@@ -13,12 +13,12 @@ if ($day -notmatch '^(day)?(\d\d?)$') {
     Write-Error "Invalid day number"
     exit 1
 }
-$day = [int]$Matches[2]
-if ($day -lt 1 -or $day -gt 12) {
-    Write-Error "Invalid day number, available days are 1 to 12 (got $day)"
+$dayNumber = [int]$Matches[2]
+if ($dayNumber -lt 1 -or $dayNumber -gt 12) {
+    Write-Error "Invalid day number, available days are 1 to 12 (got $dayNumber)"
     exit 1
 }
-$day = '{0:d2}' -f [int]$day
+$day = '{0:d2}' -f [int]$dayNumber
 $day = "Day$day"
 
 if (-not $dayTitle) {

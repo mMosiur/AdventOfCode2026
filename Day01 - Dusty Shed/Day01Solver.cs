@@ -8,12 +8,11 @@ public sealed class Day01Solver : DaySolver<Day01SolverOptions>
     public override int Day => 1;
     public override string Title => "Dusty Shed";
 
+    private readonly IReadOnlyList<int> _idList;
+
     public Day01Solver(Day01SolverOptions options) : base(options)
     {
-        // Initialize Day01 solver here.
-        // Property `Options` contains options passed to this constructor that were forwarded to the base constructor.
-        // Property `Input` contains the raw input text.
-        // Property `InputLines` enumerates lines in the input text.
+        _idList = [.. InputLines.Select(int.Parse)];
     }
 
     public Day01Solver(Action<Day01SolverOptions> configure) : this(DaySolverOptions.FromConfigureAction(configure))
@@ -26,7 +25,15 @@ public sealed class Day01Solver : DaySolver<Day01SolverOptions>
 
     public override string SolvePart1()
     {
-        return "UNSOLVED";
+        var topIds = _idList
+            .GroupBy(num => num)
+            .OrderByDescending(group => group.Count())
+            .Take(3)
+            .ToArray();
+
+        long result = (long)topIds[0].Key * topIds[1].Key * topIds[2].Key;
+
+        return result.ToString();
     }
 
     public override string SolvePart2()

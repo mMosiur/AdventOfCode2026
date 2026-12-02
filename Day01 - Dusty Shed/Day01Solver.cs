@@ -38,6 +38,14 @@ public sealed class Day01Solver : DaySolver<Day01SolverOptions>
 
     public override string SolvePart2()
     {
-        return "UNSOLVED";
+        var lowestIds = _idList
+            .GroupBy(num => num)
+            .OrderBy(group => group.Count())
+            .Take(3)
+            .ToArray();
+
+        long result = (long)lowestIds[0].Key * lowestIds[1].Key * lowestIds[2].Key;
+
+        return result.ToString();
     }
 }

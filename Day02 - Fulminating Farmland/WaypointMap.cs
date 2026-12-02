@@ -3,10 +3,12 @@
 internal sealed class WaypointMap
 {
     private readonly Dictionary<WaypointPath, int> _waypointShortestDistanceMap;
+    private readonly Dictionary<WaypointColor, List<WaypointDistance>> _waypointDistancesMap;
 
-    private WaypointMap(Dictionary<WaypointPath, int> waypointShortestDistanceMap)
+    private WaypointMap(Dictionary<WaypointPath, int> waypointShortestDistanceMap, Dictionary<WaypointColor, List<WaypointDistance>> waypointDistancesMap)
     {
         _waypointShortestDistanceMap = waypointShortestDistanceMap;
+        _waypointDistancesMap = waypointDistancesMap;
     }
 
     public static WaypointMap BuildWaypointMap(string repeatingWaypointColors)
@@ -31,7 +33,13 @@ internal sealed class WaypointMap
             }
         }
 
-        return new WaypointMap(waypointShortestDistanceMap);
+        var waypointDistancesMap = waypointShortestDistanceMap
+            .GroupBy(p => p.Key.From)
+            .ToDictionary(
+                keySelector: g => g.Key,
+                elementSelector: g => g.Select(v => new WaypointDistance(v.Key.To, v.Value)).ToList());
+
+        return new WaypointMap(waypointShortestDistanceMap, waypointDistancesMap);
     }
 
     public int GetShortestDistance(WaypointColor from, WaypointColor to)
@@ -40,5 +48,13 @@ internal sealed class WaypointMap
         return _waypointShortestDistanceMap.GetValueOrDefault(waypointPath, int.MaxValue);
     }
 
-    private readonly record struct WaypointPath(WaypointColor From, WaypointColor To);
+    public List<WaypointDistance> GetWaypointDistances(WaypointColor waypointColor)
+    {
+        return _waypointDistancesMap.GetValueOrDefault(waypointColor)
+            ?? throw new KeyNotFoundException($"No waypoint distances found for waypoint color {waypointColor}");
+    }
+
+    public readonly record struct WaypointPath(WaypointColor From, WaypointColor To);
+
+    public readonly record struct WaypointDistance(WaypointColor To, int Distance);
 }

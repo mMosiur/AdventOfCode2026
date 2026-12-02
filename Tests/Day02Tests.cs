@@ -21,8 +21,11 @@ public sealed class Day02Tests : BaseDayTests<Day02Solver, Day02SolverOptions>
         => BaseTestPart1(inputFilename, expectedResult);
 
     [Theory]
-    [InlineData("example-input.txt", "", Skip = "Unsolved yet")]
-    [InlineData("my-input.txt", "", Skip = "Unsolved yet")]
+    [InlineData("example-input-5.txt", "32")]
+    [InlineData("example-input-6.txt", "33")]
+    [InlineData("example-input-7.txt", "55")]
+    [InlineData("example-input-8.txt", "103")]
+    [InlineData("my-input.txt", "5539")]
     public void TestPart2(string inputFilename, string expectedResult)
         => BaseTestPart2(inputFilename, expectedResult);
 }

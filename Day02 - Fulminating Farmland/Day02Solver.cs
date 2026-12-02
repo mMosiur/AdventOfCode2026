@@ -10,9 +10,12 @@ public sealed class Day02Solver : DaySolver<Day02SolverOptions>
 
     private readonly IReadOnlyList<WaypointColor> _robotProgram;
 
+    private readonly Lazy<WaypointMap> _waypointMap;
+
     public Day02Solver(Day02SolverOptions options) : base(options)
     {
         _robotProgram = InputReader.ReadInput(Input);
+        _waypointMap = new(() => WaypointMap.BuildWaypointMap(Options.RepeatingWaypointColors));
     }
 
     public Day02Solver(Action<Day02SolverOptions> configure) : this(DaySolverOptions.FromConfigureAction(configure))
@@ -25,7 +28,7 @@ public sealed class Day02Solver : DaySolver<Day02SolverOptions>
 
     public override string SolvePart1()
     {
-        var waypointMap = WaypointMap.BuildWaypointMap(Options.RepeatingWaypointColors);
+        var waypointMap = _waypointMap.Value;
         int totalDistance = 0;
 
         var prevWaypoint = WaypointColors.ParseWaypointColor(Options.RepeatingWaypointColors[0]);
@@ -40,6 +43,28 @@ public sealed class Day02Solver : DaySolver<Day02SolverOptions>
 
     public override string SolvePart2()
     {
-        return "UNSOLVED";
+        int totalDistance = 0;
+        var waypointMap = _waypointMap.Value;
+        var rearrangedProgram = new List<WaypointColor>(_robotProgram.Count);
+        var waypointPool = _robotProgram
+            .GroupBy(w => w)
+            .ToDictionary(g => g.Key, g => g.Count());
+
+        var currentWaypoint = WaypointColors.ParseWaypointColor(Options.RepeatingWaypointColors[0]);
+
+        while (rearrangedProgram.Count < _robotProgram.Count)
+        {
+            var waypointDistances = waypointMap.GetWaypointDistances(currentWaypoint);
+            var (nextWaypoint, distance) = waypointDistances
+                .OrderByDescending(wd => wd.Distance)
+                .First(wd => waypointPool.GetValueOrDefault(wd.To) > 0);
+
+            rearrangedProgram.Add(nextWaypoint);
+            waypointPool[nextWaypoint]--;
+            totalDistance += distance;
+            currentWaypoint = nextWaypoint;
+        }
+
+        return totalDistance.ToString();
     }
 }

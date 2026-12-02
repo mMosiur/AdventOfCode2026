@@ -1,6 +1,6 @@
 ﻿using AdventOfCode.Common;
 
-namespace AdventOfCode.Year2025.Tests;
+namespace AdventOfCode.Year2026.Tests;
 
 /// <summary>
 /// The base day tests. Allows subclasses to simply implement few needed methods and call the <c>BaseTestPart1</c> or <c>BaseTestPart2</c> methods

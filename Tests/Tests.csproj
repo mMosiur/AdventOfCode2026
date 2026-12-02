@@ -32,6 +32,7 @@
 
   <ItemGroup Label="TestedProjects">
     <ProjectReference Include="..\Day01 - Dusty Shed\Day01.csproj" />
+    <ProjectReference Include="..\Day02 - Fulminating Farmland\Day02.csproj" />
   </ItemGroup>
 
 </Project>
